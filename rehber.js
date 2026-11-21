@@ -1089,7 +1089,8 @@
     b.setAttribute("aria-label", "Bölümü daralt ya da aç");
     var g = $(".adim-govde", sec);
     if (g) g.id = sec.id + "-g";
-    var kapali = !!durum.kapali[sec.id];
+    /* Telefonda bölümün ilk adımı açık, ötekiler daraltılmış başlar */
+    var kapali = !!durum.kapali[sec.id] || (window.matchMedia("(max-width: 640px)").matches && sec !== sec.parentNode.querySelector(".adim"));
     b.setAttribute("aria-expanded", kapali ? "false" : "true");
     sec.classList.toggle("kapali", kapali);
     h.appendChild(b);

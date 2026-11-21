@@ -750,3 +750,6 @@ html.js #dv .sim-js-yok, html.js .lt-panel .sim-js-yok { display: none; }
   .hk, .crs-kart, .bakista { break-inside: avoid; box-shadow: none; }
   html main { zoom: 1 !important; }
 }
+
+@media (max-width: 640px) { .ust .geri { display: inline-flex; align-items: center; min-height: 40px; } }
+@media (max-width: 640px) { .ders-cip, .dersler-etiket { min-height: 36px; display: inline-flex; align-items: center; } }
