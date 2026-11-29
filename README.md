@@ -42,3 +42,9 @@ Notlar derslerin Türkçe özetine ve güncel literatürle karşılaştırılmas
 ## Lisans
 
 © 2026 Miraç Barış Usta. Tüm hakları saklıdır; ayrıntılar için [LICENSE](LICENSE).
+
+---
+
+## About (English)
+
+**Davranışın Biyolojisi** (*Biology of Behaviour*) is a set of interactive Turkish study notes on Robert M. Sapolsky’s Stanford *Human Behavioral Biology* lectures (2010 and Spring 2024), read from a child and adolescent psychiatry perspective. Each session compares the lectures with current evidence and adds fictional mini-cases; the guide also has branching case simulations, five small simulations, a spaced-repetition study page and 280 references with PubMed-verified DOIs. It is not a transcript of the lectures and is not affiliated with Stanford University or Robert Sapolsky. Created by Assoc. Prof. Miraç Barış Usta (Ondokuz Mayıs University). Live site: [miracbarisusta.com/davranisin-biyolojisi](https://miracbarisusta.com/davranisin-biyolojisi/).
