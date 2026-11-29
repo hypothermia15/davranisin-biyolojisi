@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+type: software
+message: "Bu etkileşimli öğrenme notlarını kullanırsanız lütfen aşağıdaki gibi atıf yapın."
+title: "Davranışın Biyolojisi: Etkileşimli Öğrenme Notları"
+authors:
+  - family-names: "Usta"
+    given-names: "Miraç Barış"
+    affiliation: "Ondokuz Mayıs University, Faculty of Medicine, Department of Child and Adolescent Psychiatry"
+    orcid: "https://orcid.org/0000-0002-1573-3165"
+date-released: 2026-11-21
+url: "https://miracbarisusta.com/davranisin-biyolojisi/"
+repository-code: "https://github.com/hypothermia15/davranisin-biyolojisi"
+abstract: "Robert Sapolsky'nin Stanford İnsan Davranış Biyolojisi dersleri üzerine etkileşimli öğrenme notları."
+keywords:
+  - behavioral-biology
+  - neuroscience
+  - child-psychiatry
+  - medical-education
+  - study-notes
+  - turkish
