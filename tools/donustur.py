@@ -1113,6 +1113,11 @@ page = f"""<!doctype html>
 <meta property="og:description" content="{esc(DESC)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miracbarisusta.com/davranisin-biyolojisi/">
+<meta property="og:image" content="https://miracbarisusta.com/davranisin-biyolojisi/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://miracbarisusta.com/davranisin-biyolojisi/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
