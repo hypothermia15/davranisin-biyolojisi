@@ -195,3 +195,237 @@ button, a, input, select, textarea { touch-action: manipulation; }
   .atlas-arac, .atlas-prog, .atlas-yukari { display: none !important; }
   .atlas-kapak-levha { break-inside: avoid; }
 }
+
+/* ==========================================================================
+   v2026-a2: Rehbere Özgü Etkileşimli Klinik Atölyeler & İkinci Görsel Levha
+   ========================================================================== */
+.atlas-atolye {
+  margin: 26px 0 28px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-top: 4px solid var(--teal);
+  box-shadow: var(--golge);
+}
+.atlas-at-ust {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(240px, 0.88fr);
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.atlas-at-etiket {
+  display: inline-block;
+  font: 700 11.5px/1.2 var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: var(--teal-acik);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.atlas-atolye h2 {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 2.5vw, 25px);
+  line-height: 1.22;
+}
+.atlas-at-acik {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--soluk);
+}
+.atlas-at-levha {
+  margin: 0;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid var(--cizgi);
+  background: var(--kart-2);
+}
+.atlas-at-levha img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: filter .25s ease;
+}
+:root[data-atlas-tema="sepya"] .atlas-at-levha img { filter: sepia(0.14); }
+:root[data-atlas-tema="koyu"] .atlas-at-levha img { filter: brightness(0.86) contrast(1.06); }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-atlas-tema="acik"]):not([data-atlas-tema="sepya"])) .atlas-at-levha img { filter: brightness(0.86) contrast(1.06); }
+}
+.atlas-at-levha figcaption {
+  padding: 6px 10px;
+  font-size: 11.5px;
+  color: var(--soluk);
+  text-align: center;
+  border-top: 1px solid var(--cizgi);
+}
+
+.atlas-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 14px;
+}
+.atlas-pill {
+  font: 600 13px/1.2 var(--sans);
+  padding: 7px 12px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--cizgi-2);
+  background: var(--kart-2);
+  color: var(--murekkep);
+  cursor: pointer;
+  transition: all .14s;
+}
+.atlas-pill:hover { border-color: var(--teal); }
+.atlas-pill[aria-pressed="true"] {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+:root[data-atlas-tema="koyu"] .atlas-pill[aria-pressed="true"] { color: #0e1918; }
+
+.atlas-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+.atlas-kart-ic {
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: var(--kart-2);
+  border: 1px solid var(--cizgi);
+}
+.atlas-kart-ic.teal { border-left: 4px solid var(--teal); }
+.atlas-kart-ic.tur { border-left: 4px solid var(--turuncu); }
+.atlas-kart-ic.mor { border-left: 4px solid var(--mor); }
+.atlas-kart-ic.yes { border-left: 4px solid var(--yesil); }
+.atlas-kart-ic h3 {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  color: var(--murekkep);
+}
+.atlas-kart-ic p {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.5;
+  color: var(--murekkep-2);
+}
+.atlas-kart-ic textarea {
+  width: 100%;
+  min-height: 68px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--cizgi-2);
+  background: var(--kart);
+  color: var(--murekkep);
+  font: 14px/1.45 var(--sans);
+  resize: vertical;
+}
+
+.atlas-svg-kutu {
+  background: var(--kart-2);
+  border: 1px solid var(--cizgi);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.atlas-svg-kutu svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.atlas-slider-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 12px;
+}
+.atlas-slider-bar input[type="range"] {
+  flex: 1 1 auto;
+  accent-color: var(--teal);
+  height: 28px;
+  cursor: pointer;
+}
+.atlas-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.atlas-chk {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--cizgi);
+  background: var(--kart-2);
+  font-size: 13.5px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.atlas-chk.on {
+  background: var(--yesil-z);
+  border-color: var(--yesil);
+}
+.atlas-chk input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  flex: none;
+  accent-color: var(--yesil);
+}
+.atlas-at-eylem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+}
+.atlas-eylem-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cizgi-2);
+  background: var(--kart-2);
+  color: var(--murekkep);
+  font: 600 13.5px/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.atlas-eylem-btn.ana {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+:root[data-atlas-tema="koyu"] .atlas-eylem-btn.ana { color: #0e1918; }
+.atlas-at-not {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yesil);
+}
+
+@media (max-width: 780px) {
+  .atlas-at-ust { grid-template-columns: 1fr; gap: 12px; }
+  .atlas-atolye { padding: 15px 14px; border-radius: 14px; }
+}
+@media (max-width: 640px) {
+  .atlas-kart-ic textarea { font-size: 16px; }
+  .atlas-pill-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+  .atlas-pill-bar::-webkit-scrollbar { display: none; }
+  .atlas-pill { flex: 0 0 auto; white-space: nowrap; }
+}
+@media print {
+  .atlas-pill-bar, .atlas-at-eylem, .atlas-slider-bar { display: none !important; }
+  .atlas-atolye { box-shadow: none; break-inside: avoid; }
+}
