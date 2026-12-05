@@ -542,7 +542,165 @@
     else if (tur === 'dijital') atolyeDijital(sec);
   }
 
-  function baslatTum() { kur(); atolyeKur(); }
+
+  /* ── 6. v2026-a3 Kişisel Çalışma Notlarım Çekmecesi, Ekosistem Köprüleri & PWA ── */
+  var NOT_KEY = 'atlas-not-' + SLUG;
+  function notOku() {
+    try { return localStorage.getItem(NOT_KEY) || ''; } catch (e) { return ''; }
+  }
+  function notKaydet(v) {
+    try { localStorage.setItem(NOT_KEY, v); } catch (e) {}
+    var b = document.getElementById('atlasNotBtn');
+    if (b) b.classList.toggle('dolu', !!String(v || '').trim());
+  }
+  function aktifBolumBaslik() {
+    var gorunen = document.querySelectorAll('main section:not([hidden]), main article:not([hidden]), .gorunum:not([hidden])');
+    for (var i = 0; i < gorunen.length; i++) {
+      var h = gorunen[i].querySelector('h1, h2');
+      if (h && h.offsetParent !== null) return h.textContent.trim();
+    }
+    var h1 = document.querySelector('main h1, main h2');
+    return h1 ? h1.textContent.trim() : document.title.split('·')[0].trim();
+  }
+  function ekoBaglantilari(tur) {
+    if (tur === 'sanat') {
+      return [
+        { ad: '🧠 ÇRS Soru Bankası · Klinik Görüşme & Formülasyon', url: 'https://hypothermia15.github.io/crs-soru-bankasi/#panolar' },
+        { ad: '🎯 Kendini Test Et (1.500 Çoktan Seçmeli Soru)', url: 'https://hypothermia15.github.io/kendini-test-et/' },
+        { ad: '📊 Ölçek Puanlama (51 Klinik Ölçek)', url: 'https://hypothermia15.github.io/olcek-puanlama/' }
+      ];
+    }
+    if (tur === 'psikodinamik') {
+      return [
+        { ad: '🧠 ÇRS Soru Bankası · Gelişim & Psikoterapi', url: 'https://hypothermia15.github.io/crs-soru-bankasi/#panolar' },
+        { ad: '🧭 Ruhsal Gelişim Atlası (42 Kuram)', url: 'https://hypothermia15.github.io/ruhsal-gelisim-atlasi/' },
+        { ad: '🎯 Kendini Test Et (Psikoterapi & Kuramlar)', url: 'https://hypothermia15.github.io/kendini-test-et/' }
+      ];
+    }
+    if (tur === 'biyoloji') {
+      return [
+        { ad: '🧠 ÇRS Soru Bankası · Nörobiyoloji & DEHB/Travma', url: 'https://hypothermia15.github.io/crs-soru-bankasi/#pano/dehb-2' },
+        { ad: '🧬 DEHB’nin Katmanları', url: 'https://hypothermia15.github.io/dehb-katmanlari/' },
+        { ad: '🎯 Kendini Test Et (Nörobiyoloji)', url: 'https://hypothermia15.github.io/kendini-test-et/' }
+      ];
+    }
+    return [
+      { ad: '🧠 ÇRS Soru Bankası · Davranışsal Bağımlılık & Uyku', url: 'https://hypothermia15.github.io/crs-soru-bankasi/#pano/tik_bagim-6' },
+      { ad: '📊 Ölçek Puanlama (Tarama Ölçekleri)', url: 'https://hypothermia15.github.io/olcek-puanlama/' },
+      { ad: '🎯 Kendini Test Et', url: 'https://hypothermia15.github.io/kendini-test-et/' }
+    ];
+  }
+
+  function notVeEkoKur() {
+    var arac = document.querySelector('.atlas-arac');
+    if (arac && !document.getElementById('atlasNotBtn')) {
+      var nBtn = document.createElement('button');
+      nBtn.type = 'button';
+      nBtn.id = 'atlasNotBtn';
+      nBtn.className = 'atlas-btn' + (notOku().trim() ? ' dolu' : '');
+      nBtn.innerHTML = '<span class="at-ico" aria-hidden="true">📝</span><span class="at-lbl">Not</span><i class="atlas-not-dot" aria-hidden="true"></i>';
+      nBtn.title = 'Kişisel çalışma notlarım (bu tarayıcıda saklanır)';
+      nBtn.setAttribute('aria-label', 'Kişisel çalışma notlarım');
+      nBtn.setAttribute('aria-expanded', 'false');
+      arac.appendChild(nBtn);
+
+      var cek = document.createElement('aside');
+      cek.id = 'atlasNotCekmece';
+      cek.className = 'atlas-not-cekmece';
+      cek.hidden = true;
+      cek.setAttribute('aria-label', 'Kişisel çalışma notlarım');
+      var baslikKisa = (document.querySelector('.marka') ? document.querySelector('.marka').textContent : document.title).trim();
+      cek.innerHTML =
+        '<div class="anc-ust">' +
+          '<div><strong>📝 Çalışma Notlarım</strong><small>' + escH(baslikKisa) + ' · yerel kayıt</small></div>' +
+          '<button type="button" class="anc-kapat" id="atlasNotKapat" aria-label="Not panelini kapat">✕</button>' +
+        '</div>' +
+        '<textarea id="atlasNotAlan" placeholder="Okurken aldığınız kişisel klinik/akademik notlar bu cihazda otomatik saklanır. (Hasta kimlik verisi girmeyiniz.)"></textarea>' +
+        '<div class="anc-alt">' +
+          '<button type="button" class="atlas-eylem-btn" id="atlasNotBolumBtn">+ Bölüm başlığı ekle</button>' +
+          '<button type="button" class="atlas-eylem-btn" id="atlasNotKopyaBtn">📋 Kopyala</button>' +
+          '<button type="button" class="atlas-eylem-btn ana" id="atlasNotIndirBtn">⬇ .md İndir</button>' +
+          '<span class="atlas-at-not" id="atlasNotDurum"></span>' +
+        '</div>';
+      document.body.appendChild(cek);
+
+      var ta = document.getElementById('atlasNotAlan');
+      ta.value = notOku();
+      ta.addEventListener('input', function () { notKaydet(ta.value); });
+
+      var acKapat = function (acik) {
+        var yeni = typeof acik === 'boolean' ? acik : cek.hidden;
+        cek.hidden = !yeni;
+        nBtn.setAttribute('aria-expanded', yeni ? 'true' : 'false');
+        if (yeni) setTimeout(function () { ta.focus(); }, 30);
+      };
+      nBtn.onclick = function () { acKapat(); };
+      document.getElementById('atlasNotKapat').onclick = function () { acKapat(false); };
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !cek.hidden) acKapat(false);
+      });
+      document.getElementById('atlasNotBolumBtn').onclick = function () {
+        var b = aktifBolumBaslik();
+        var ek = (ta.value && !ta.value.endsWith('\n') ? '\n\n' : '') + '## ' + b + '\n- ';
+        ta.value += ek;
+        notKaydet(ta.value);
+        ta.focus();
+        ta.selectionStart = ta.selectionEnd = ta.value.length;
+      };
+      document.getElementById('atlasNotKopyaBtn').onclick = function () {
+        if (!ta.value.trim()) {
+          var d = document.getElementById('atlasNotDurum');
+          if (d) { d.textContent = 'Henüz not yok'; setTimeout(function () { d.textContent = ''; }, 2000); }
+          return;
+        }
+        panoKopyala('# ' + baslikKisa + ' — Çalışma Notlarım\n\n' + ta.value, 'atlasNotDurum');
+      };
+      document.getElementById('atlasNotIndirBtn').onclick = function () {
+        var icerik = '# ' + baslikKisa + ' — Çalışma Notlarım\n\n' + (ta.value.trim() || '(Not alanı boş)') + '\n';
+        var blob = new Blob([icerik], { type: 'text/markdown;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = SLUG + '-calisma-notlarim.md';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 250);
+      };
+    }
+
+    var giris = document.getElementById('v-giris');
+    var atolye = document.getElementById('atlasAtolye');
+    if (giris && !document.getElementById('atlasEkoKutu')) {
+      var tur = rehberTurBul() || 'sanat';
+      var baglar = ekoBaglantilari(tur);
+      var kutu = document.createElement('aside');
+      kutu.id = 'atlasEkoKutu';
+      kutu.className = 'atlas-eko-kutu';
+      kutu.setAttribute('aria-label', 'Pekiştirme ve uygulama araçları');
+      kutu.innerHTML =
+        '<span class="atlas-eko-etiket">Pekiştirme &amp; Aktif Hatırlama Köprüleri:</span>' +
+        baglar.map(function (x) {
+          return '<a class="atlas-eko-bag" href="' + x.url + '" target="_blank" rel="noopener">' + escH(x.ad) + ' ↗</a>';
+        }).join('');
+      if (atolye && atolye.parentNode === giris) {
+        atolye.insertAdjacentElement('afterend', kutu);
+      } else {
+        giris.appendChild(kutu);
+      }
+    }
+
+    // 12 Aralık 2026 lansmanına dek GitHub Pages üzerinde ← Rehberler bağlantısını GitHub vitrinine yönlendir
+    if (typeof location !== 'undefined' && location.hostname.endsWith('github.io') && Date.now() < Date.parse('2026-12-12T00:00:00+03:00')) {
+      Array.prototype.forEach.call(document.querySelectorAll('a[href*="miracbarisusta.com/rehberler"]'), function (a) {
+        a.href = 'https://github.com/hypothermia15#rehberler';
+      });
+    }
+
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    }
+  }
+
+  function baslatTum() { kur(); atolyeKur(); notVeEkoKur(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baslatTum);
   else baslatTum();
 })();

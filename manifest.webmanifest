@@ -1,0 +1,19 @@
+{
+  "name": "Davranışın Biyolojisi · Öğrenme Notları",
+  "short_name": "Biyoloji",
+  "description": "Sapolsky’nin insan davranışının biyolojisi dersleri üzerine etkileşimli öğrenme rehberi.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f1",
+  "theme_color": "#1f5d57",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

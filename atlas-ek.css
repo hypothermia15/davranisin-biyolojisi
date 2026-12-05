@@ -429,3 +429,117 @@ button, a, input, select, textarea { touch-action: manipulation; }
   .atlas-pill-bar, .atlas-at-eylem, .atlas-slider-bar { display: none !important; }
   .atlas-atolye { box-shadow: none; break-inside: avoid; }
 }
+
+/* ==========================================================================
+   v2026-a3: Kişisel Çalışma Notlarım Çekmecesi & Ekosistem Köprüleri
+   ========================================================================== */
+.atlas-btn { position: relative; }
+.atlas-not-dot {
+  display: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--teal);
+}
+.atlas-btn.dolu .atlas-not-dot { display: inline-block; }
+@media (max-width: 820px) {
+  .atlas-btn.dolu .atlas-not-dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+  }
+}
+
+.atlas-not-cekmece {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right, 14px));
+  bottom: max(70px, env(safe-area-inset-bottom, 70px));
+  z-index: 60;
+  width: min(420px, calc(100vw - 28px));
+  background: var(--kart);
+  border: 1.5px solid var(--teal);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 12px 34px rgba(15, 28, 42, .22);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.atlas-not-cekmece[hidden] { display: none !important; }
+.anc-ust {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.anc-ust strong { display: block; font-size: 14.5px; color: var(--murekkep); }
+.anc-ust small { display: block; font-size: 11.5px; color: var(--soluk); margin-top: 2px; }
+.anc-kapat {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--cizgi);
+  background: var(--kart-2);
+  color: var(--murekkep);
+  cursor: pointer;
+  font-weight: 700;
+}
+#atlasNotAlan {
+  width: 100%;
+  min-height: 150px;
+  max-height: 42vh;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--cizgi-2);
+  background: var(--bg);
+  color: var(--murekkep);
+  font: 14px/1.5 var(--sans);
+  resize: vertical;
+}
+#atlasNotAlan:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+.anc-alt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.anc-alt .atlas-eylem-btn {
+  padding: 6px 10px;
+  min-height: 34px;
+  font-size: 12.5px;
+}
+
+.atlas-eko-kutu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: -12px 0 24px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  background: var(--kart-2);
+  border: 1px solid var(--cizgi);
+}
+.atlas-eko-etiket {
+  font: 700 12.5px/1.3 var(--sans);
+  color: var(--soluk);
+}
+.atlas-eko-bag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 12.5px/1.2 var(--sans);
+  color: var(--teal);
+  background: var(--kart);
+  border: 1px solid var(--cizgi-2);
+  border-radius: 999px;
+  padding: 5px 11px;
+  text-decoration: none;
+}
+.atlas-eko-bag:hover {
+  border-color: var(--teal);
+  text-decoration: underline;
+}
+@media print {
+  .atlas-not-cekmece, .atlas-eko-kutu { display: none !important; }
+}
