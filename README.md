@@ -1,3 +1,6 @@
+> [!TIP]
+> **Canlı Uygulama (GitHub Pages):** [**Rehberi Doğrudan Aç →**](https://hypothermia15.github.io/davranisin-biyolojisi/) · **Tüm 27 Rehber:** [GitHub Ana Sayfa](https://github.com/hypothermia15#rehberler) *(12 Aralık 2026 itibarıyla [miracbarisusta.com](https://miracbarisusta.com/rehberler/)'da da yayında)*
+
 # Davranışın Biyolojisi — Sapolsky’nin dersleri üzerine öğrenme notları
 
 Doç. Dr. Miraç Barış Usta’nın, Robert M. Sapolsky’nin Stanford Üniversitesi’ndeki *Human Behavioral Biology* derslerinden (2010; Bahar 2024) çocuk ve ergen psikiyatrisi gözüyle hazırladığı etkileşimli öğrenme notları (Kasım 2026).
