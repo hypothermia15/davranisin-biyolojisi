@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Atlas Standart Yükseltmesi (2026-a1): 3 Tema, Kapak Levhası, Yazı Boyutu,
+   Okuma Çubuğu ve 390x844 Mobil Ergonomi — Doç. Dr. Miraç Barış Usta
+   ========================================================================== */
+:root {
+  --atlas-fs: 1;
+}
+html {
+  overflow-x: clip;
+}
+body {
+  font-size: calc(17px * var(--atlas-fs));
+}
+
+/* Açık tema (cihaz koyu olsa bile elle seçilebilsin) */
+:root[data-atlas-tema="acik"] {
+  --bg: #f7f6f1; --kart: #ffffff; --kart-2: #f0efe8; --cizgi: #e2e0d6; --cizgi-2: #d3d0c2;
+  --murekkep: #14263a; --murekkep-2: #2b3c4e; --soluk: #5d6b78;
+  --teal: #1f5d57; --teal-acik: #e0eeeb; --turuncu: #9a4614; --seftali: #f7e7d8;
+  --mor: #3b4f8a; --lavanta: #e7ebf7; --kirmizi: #a8231a; --yesil: #2a7448; --sari: #8a6510;
+  --yesil-z: #e3f1e8; --sari-z: #f8efd6; --kirmizi-z: #f9e1dd; --gri-z: #e9edf2;
+  --golge: 0 1px 2px rgba(20, 38, 58, .06), 0 6px 20px rgba(20, 38, 58, .06);
+  color-scheme: light;
+}
+
+/* Sepya okuma teması */
+:root[data-atlas-tema="sepya"] {
+  --bg: #f3ecdd; --kart: #faf5e9; --kart-2: #ebe2ce; --cizgi: #dad0bc; --cizgi-2: #c8bca4;
+  --murekkep: #2b2116; --murekkep-2: #4a3c2c; --soluk: #756552;
+  --teal: #1d5d57; --teal-acik: #ddeae6; --turuncu: #984616; --seftali: #f3dfca;
+  --mor: #3e4e80; --lavanta: #e4e7f2; --kirmizi: #a3261d; --yesil: #2b6e44; --sari: #886110;
+  --yesil-z: #e1ede3; --sari-z: #f4e8ca; --kirmizi-z: #f4dcd6; --gri-z: #e5dfd0;
+  --golge: 0 1px 2px rgba(43, 33, 22, .07), 0 6px 20px rgba(43, 33, 22, .06);
+  color-scheme: light;
+}
+
+/* Karanlık okuma teması */
+:root[data-atlas-tema="koyu"] {
+  --bg: #11161d; --kart: #18202a; --kart-2: #1d2733; --cizgi: #2a3644; --cizgi-2: #374555;
+  --murekkep: #e9edf2; --murekkep-2: #cfd7e0; --soluk: #98a6b5;
+  --teal: #8fd3c6; --teal-acik: #16332f; --turuncu: #f0ae7c; --seftali: #3a2618;
+  --mor: #aebdf0; --lavanta: #1d2540; --kirmizi: #f08a80; --yesil: #7cd29d; --sari: #e8c66a;
+  --yesil-z: #173326; --sari-z: #33290f; --kirmizi-z: #3a1c19; --gri-z: #233040;
+  --golge: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
+  color-scheme: dark;
+}
+
+/* Üst çubuk araçları (Tema + Yazı boyutu) */
+.atlas-arac {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.atlas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--cizgi-2);
+  background: var(--kart);
+  color: var(--murekkep);
+  font: 600 13px/1 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background .15s, border-color .15s;
+}
+.atlas-btn:hover {
+  background: var(--kart-2);
+  border-color: var(--teal);
+}
+.atlas-btn .at-ico {
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* Editoryal Kapak Levhası */
+.atlas-kapak-levha {
+  margin: 18px 0 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--cizgi);
+  background: var(--kart);
+  box-shadow: var(--golge);
+  max-width: 100%;
+}
+.atlas-kapak-levha img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: filter .25s ease;
+}
+:root[data-atlas-tema="sepya"] .atlas-kapak-levha img {
+  filter: sepia(0.14) contrast(1.02);
+}
+:root[data-atlas-tema="koyu"] .atlas-kapak-levha img {
+  filter: brightness(0.86) contrast(1.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-atlas-tema="acik"]):not([data-atlas-tema="sepya"])) .atlas-kapak-levha img {
+    filter: brightness(0.86) contrast(1.05);
+  }
+}
+.atlas-kapak-levha figcaption {
+  padding: 8px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--soluk);
+  background: var(--kart-2);
+  border-top: 1px solid var(--cizgi);
+}
+
+/* Okuma İlerleme Çubuğu + Yukarı Çık */
+.atlas-prog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: transparent;
+  pointer-events: none;
+}
+.atlas-prog i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--teal);
+  transition: width 0.08s linear;
+}
+.atlas-yukari {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 16px));
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--cizgi-2);
+  background: var(--kart);
+  color: var(--murekkep);
+  box-shadow: var(--golge);
+  font: 700 18px/1 var(--sans);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.atlas-yukari[hidden] { display: none !important; }
+
+/* Mobil 390x844 Ergonomi & Taşma Koruması */
+button, a, input, select, textarea { touch-action: manipulation; }
+@media (max-width: 820px) {
+  .atlas-btn .at-lbl { display: none; }
+  .atlas-btn { padding: 0; width: 38px; height: 38px; }
+}
+@media (max-width: 640px) {
+  .ust { gap: 8px; padding: 0 12px; }
+  .ust .geri { display: none; }
+  .ust .marka { font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; max-width: 44vw; }
+  .ust .ara { width: auto; flex: 1 1 88px; min-width: 72px; margin-left: 0; }
+  .ust .ara input { font-size: 16px; height: 38px; padding-left: 30px; }
+  .menu-dugme, .ayar-dugme { min-height: 38px; height: 38px; padding: 0 11px; font-size: 13px; }
+  main { padding: 18px 14px 76px; }
+  .kahraman h1 { font-size: clamp(28px, 8vw, 38px); }
+  .kahraman-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kahraman-dugmeler .dugme { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; }
+  .atlas-kapak-levha { margin: 14px 0; border-radius: 12px; }
+  .atlas-kapak-levha figcaption { font-size: 12px; padding: 7px 10px; }
+  .adimlar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .adimlar::-webkit-scrollbar { display: none; }
+  .adimlar a { flex: 0 0 auto; white-space: nowrap; min-height: 36px; display: inline-flex; align-items: center; }
+  textarea, input[type="search"], input[type="text"], input[type="number"], select { font-size: 16px; }
+}
+
+/* Yazdırma: Her Temada Temiz Beyaz Kağıt */
+@media print {
+  :root,
+  :root[data-atlas-tema="koyu"],
+  :root[data-atlas-tema="sepya"] {
+    --bg: #ffffff !important; --kart: #ffffff !important; --kart-2: #f4f4f4 !important;
+    --murekkep: #111111 !important; --murekkep-2: #333333 !important; --cizgi: #cccccc !important;
+  }
+  .atlas-arac, .atlas-prog, .atlas-yukari { display: none !important; }
+  .atlas-kapak-levha { break-inside: avoid; }
+}
